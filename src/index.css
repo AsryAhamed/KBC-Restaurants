@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bbq-darker text-white font-body antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bbq-darker;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-bbq-orange rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-bbq-red;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Hide scrollbar for video elements */
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+/* Glow effect utility */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(211, 47, 47, 0.6);
+}
+
+/* Text shadow for better readability */
+.text-shadow {
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Smoke overlay effect */
+.smoke-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.smoke-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(255, 107, 53, 0.1) 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.smoke-overlay:hover::before {
+  opacity: 1;
+}
